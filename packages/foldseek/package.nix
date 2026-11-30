@@ -16,7 +16,7 @@
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "foldseek";
-  version = "10-941cd33";
+  version = "11-b853a93";
 
   src = fetchFromGitHub {
     owner = "steineggerlab";
@@ -24,7 +24,7 @@ stdenv.mkDerivation (finalAttrs: {
     rev = finalAttrs.version;
     # Dependencies (mmseqs, prostt5) are vendored; submodules are only
     # regression tests and a broken empty-URL entry — not needed for build.
-    hash = "sha256-tZ0oeYPlTXvr/NR7djEvdbuF2K2bMGKC+9FFgsZgY38=";
+    hash = "sha256-6iMKZUIGkFKa2BW6q/cNnxOQG+wIKedoTM1A+siT8Yo=";
   };
 
   postPatch = ''
