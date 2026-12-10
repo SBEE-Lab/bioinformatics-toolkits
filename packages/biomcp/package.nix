@@ -6,6 +6,8 @@
   makeWrapper,
   installAgentSkills,
   cacert,
+  pkg-config,
+  zstd,
 }:
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "biomcp";
@@ -25,8 +27,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   nativeBuildInputs = [
     installAgentSkills
+    pkg-config
   ]
   ++ lib.optionals stdenv.hostPlatform.isLinux [ makeWrapper ];
+
+  buildInputs = [ zstd ];
 
   # Upstream only supports nextest; under one libtest process its
   # env-mutating serial tests hang behind each other's locks.
