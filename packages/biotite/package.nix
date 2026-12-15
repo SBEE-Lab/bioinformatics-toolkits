@@ -66,7 +66,7 @@ python3Packages.buildPythonPackage (finalAttrs: {
   cargoDeps = rustPlatform.fetchCargoVendor {
     name = "${finalAttrs.pname}-${finalAttrs.version}-vendor";
     inherit (finalAttrs) src;
-    hash = "sha256-qav5uWn88E7E42YS3dA+yqlwgj52B9zYIGhanQj89V8=";
+    hash = "sha256-LgcEEmGu0I0hIdAwBN4M8SCV48KzK2LVzw5KBE6Xd0U=";
     postPatch = ''
       cp ${./Cargo.lock} Cargo.lock
     '';
