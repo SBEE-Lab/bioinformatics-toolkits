@@ -1,13 +1,9 @@
 {
   flake,
-  inputs,
   pkgs,
 }:
 let
-  formatter = inputs.treefmt-nix.lib.mkWrapper pkgs {
-    _file = __curPos.file;
-    imports = [ ./treefmt.nix ];
-  };
+  formatter = pkgs.treefmt.withConfig ./treefmt.nix;
 
   check =
     pkgs.runCommand "format-check"
