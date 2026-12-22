@@ -55,6 +55,15 @@ Overlay packages build against _your_ `nixpkgs`, not this repo's pin. That is
 usually fine, but if your `nixpkgs` is far from ours a dependency may not line up
 — pull from `packages.<system>` instead when you need the pinned build.
 
+### From a template
+
+Start a new project whose devshell takes packages from `packages.<system>` and
+follows this repo's `nixpkgs`, so they download from `cache.sjanglab.org`:
+
+```bash
+nix flake init -t github:SBEE-Lab/bioinformatics-toolkits
+```
+
 ## Available Packages
 
 <!-- BEGIN GENERATED PACKAGE DOCS -->

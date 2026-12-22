@@ -72,9 +72,19 @@
           inherit inputs system;
         } (import ./devshell.nix);
       });
+
+      templates =
+        lib.mapAttrs
+          (name: description: {
+            path = ./templates + "/${name}";
+            inherit description;
+          })
+          {
+            default = "Project with a devshell that has bioinformatics-toolkits packages";
+          };
     in
     {
-      inherit packages devShells;
+      inherit packages devShells templates;
 
       overlays.shared-nixpkgs = import ./overlays/shared-nixpkgs.nix { inherit mkPackagesFor; };
 
@@ -86,6 +96,15 @@
         // {
           devshell-default = devShells.${system}.default;
         }
+        // lib.mapAttrs' (
+          name: template:
+          lib.nameValuePair "template-${name}"
+            ((import (template.path + "/flake.nix")).outputs {
+              self = template.path;
+              inherit nixpkgs;
+              bioinformatics-toolkits = flake;
+            }).devShells.${system}.default
+        ) templates
       );
 
       formatter = eachSystem (system: allPackages.${system}.formatter);
