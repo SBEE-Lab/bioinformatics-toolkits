@@ -53,6 +53,11 @@ def main() -> None:
         PACKAGE_NIX,
     )
     version = latest_release(OWNER, REPO)
+
+    if version == current:
+        print(f"biotite already at {version}")
+        return
+
     source_url = (
         f"https://github.com/{OWNER}/{REPO}/archive/refs/tags/v{version}.tar.gz"
     )
@@ -94,8 +99,7 @@ def main() -> None:
         raise
 
     PACKAGE_NIX.write_text(candidate.replace(FAKE_HASH, vendor_hash, 1))
-    action = "refreshed" if version == current else f"{current} -> {version}"
-    print(f"biotite {action} (vendor {vendor_hash})")
+    print(f"biotite {current} -> {version} (vendor {vendor_hash})")
 
 
 if __name__ == "__main__":
