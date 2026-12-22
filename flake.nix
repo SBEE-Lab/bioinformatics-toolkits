@@ -81,6 +81,7 @@
           })
           {
             default = "Project with a devshell that has bioinformatics-toolkits packages";
+            python = "Python project with a devshell for bioinformatics-toolkits packages";
           };
     in
     {

@@ -64,6 +64,13 @@ follows this repo's `nixpkgs`, so they download from `cache.sjanglab.org`:
 nix flake init -t github:SBEE-Lab/bioinformatics-toolkits
 ```
 
+The `python` template sets up a Python interpreter that takes Python packages
+from this repo:
+
+```bash
+nix flake init -t github:SBEE-Lab/bioinformatics-toolkits#python
+```
+
 ## Available Packages
 
 <!-- BEGIN GENERATED PACKAGE DOCS -->
