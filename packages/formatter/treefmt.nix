@@ -48,6 +48,17 @@
           "*.markdown"
         ];
       };
+      ruff-check = {
+        command = lib.getExe pkgs.ruff;
+        options = [
+          "check"
+          "--fix"
+        ];
+        includes = [
+          "*.py"
+          "*.pyi"
+        ];
+      };
       ruff-format = {
         command = lib.getExe pkgs.ruff;
         options = [ "format" ];
