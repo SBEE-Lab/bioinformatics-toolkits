@@ -19,7 +19,7 @@
 
   settings.formatter.nu-check = {
     command = "${pkgs.nushell}/bin/nu";
-    options = [ (toString ../../scripts/treefmt-nu-check.nu) ];
+    options = [ "${../../scripts/treefmt-nu-check.nu}" ];
     includes = [ "*.nu" ];
   };
 }
