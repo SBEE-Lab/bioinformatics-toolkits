@@ -135,7 +135,11 @@ python3Packages.buildPythonPackage (finalAttrs: {
 
   # Upstream pins pyfiglet 0.8.post1, whose pkg_resources use is incompatible
   # with Python 3.14's setuptools. The current pyfiglet remains API-compatible.
-  pythonRelaxDeps = [ "pyfiglet" ];
+  # Drop pydivsufsort once a release carries pydna-group/pydna#704.
+  pythonRelaxDeps = [
+    "pydivsufsort"
+    "pyfiglet"
+  ];
 
   # PyPI's source distribution contains the library but not the test suite.
   doCheck = false;
