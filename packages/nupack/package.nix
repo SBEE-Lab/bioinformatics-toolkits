@@ -6,6 +6,8 @@
   unzip,
   runCommand,
   autoPatchelfHook,
+  patchelf,
+  patchelfUnstable,
 }:
 let
   version = "4.1.0.1";
@@ -43,6 +45,8 @@ let
     mv "unpacked/${wheelName}" "$out"
   '';
 in
+assert lib.assertMsg (lib.versionOlder patchelf.version "0.19")
+  "nupack: patchelf ${patchelf.version} fixes NixOS/patchelf#639; drop patchelfUnstable and this assert";
 python3Packages.buildPythonPackage {
   pname = "nupack";
   inherit version;
@@ -51,7 +55,10 @@ python3Packages.buildPythonPackage {
   src = wheel;
 
   # cpp.so is a raw (non-manylinux) ELF linking libstdc++/libgcc_s; patch it.
-  nativeBuildInputs = lib.optionals stdenv.hostPlatform.isLinux [ autoPatchelfHook ];
+  nativeBuildInputs = lib.optionals stdenv.hostPlatform.isLinux [
+    patchelfUnstable
+    autoPatchelfHook
+  ];
   buildInputs = lib.optionals stdenv.hostPlatform.isLinux [ stdenv.cc.cc.lib ];
 
   dependencies = with python3Packages; [
