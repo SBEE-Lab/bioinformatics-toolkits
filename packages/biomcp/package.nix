@@ -11,7 +11,7 @@
 }:
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "biomcp";
-  version = "0.9.3";
+  version = "1.0.2";
 
   __structuredAttrs = true;
   strictDeps = true;
@@ -20,10 +20,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
     owner = "genomoncology";
     repo = "biomcp";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-qYwdnXMxQWDc2AWzAv/AD6CcOR84IPUM+6xdosQKQwU=";
+    hash = "sha256-TWy+aUNnYfTHSKuNJVY03YzngL2QeOeQCfsP6CPDMIY=";
   };
 
-  cargoHash = "sha256-ZC0gPYNnSUURnzvPPKuJ7R217BPbCTN8nrQID07TGY0=";
+  cargoHash = "sha256-TmquqdhuW968rFQGoR6Pl9JPUqgJf0UAZ4Er1+VH9j8=";
 
   nativeBuildInputs = [
     installAgentSkills
